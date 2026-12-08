@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Volunteer with Corner Canyon Wrestling</title>
+  <meta name="description" content="Pick an open volunteer shift at a Corner Canyon wrestling event. Concessions and ticket tables run on volunteers.">
+  <meta property="og:title" content="Volunteer with Corner Canyon Wrestling">
+  <meta property="og:description" content="Pick an open shift at our next home event. It takes a minute.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1B2B4B">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="badge"><img src="logo.png" alt="" width="40" height="40"></span>
+      <span class="program" id="program">Corner Canyon Wrestling</span>
+    </div>
+    <h1 id="title">Volunteer sign-up</h1>
+    <p class="lede" id="lede">Concessions and ticket tables run on volunteers. Pick any shift that works for you.</p>
+  </header>
+
+  <main class="wrap">
+    <!-- Step 1: pick shifts -->
+    <section id="step-pick">
+      <div id="events" aria-live="polite"><div class="loading">Loading open shifts…</div></div>
+    </section>
+
+    <!-- Step 2: who you are -->
+    <section id="step-who" hidden>
+      <button class="btn quiet back" type="button" data-go="pick">← Back to shifts</button>
+      <h2>Your shifts</h2>
+      <div class="card"><ul class="picked" id="picked"></ul></div>
+
+      <h2>About you</h2>
+      <div class="card">
+        <form class="panel" id="email-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+            <p class="hint">We’ll send your confirmation and calendar invites here.</p>
+          </div>
+          <button class="btn primary full" type="submit">Continue</button>
+        </form>
+
+        <form class="panel" id="details-form" hidden novalidate>
+          <div class="known" id="known" hidden></div>
+          <p class="email-line" id="email-line"></p>
+
+          <div id="new-fields" hidden>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" autocapitalize="words">
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number <span class="opt">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
+            </div>
+            <fieldset class="field choices">
+              <legend>How are you connected to the team?</legend>
+              <label class="choice"><input type="radio" name="connection" value="parent"> Parent or guardian of a wrestler</label>
+              <label class="choice"><input type="radio" name="connection" value="relative"> Grandparent, relative or family friend of a wrestler</label>
+              <label class="choice"><input type="radio" name="connection" value="youth"> Youth wrestling family</label>
+              <label class="choice"><input type="radio" name="connection" value="other"> Alumni, community member or other</label>
+            </fieldset>
+          </div>
+
+          <div class="field" id="wrestler-field" hidden>
+            <label for="wrestler" id="wrestler-label">Wrestler’s name</label>
+            <input type="text" id="wrestler" name="wrestler" autocomplete="off" autocapitalize="words">
+            <p class="hint" id="wrestler-hint">First and last name, so your shifts count toward their family.</p>
+          </div>
+
+          <div class="field" id="worker-field" hidden>
+            <label for="worker">Who’s working these shifts?</label>
+            <input type="text" id="worker" name="worker" autocomplete="name" autocapitalize="words">
+            <p class="hint">First and last name. Shown at check-in as first name and last initial.</p>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn primary full" type="submit" id="submit">Sign me up</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Step 3: done -->
+    <section id="step-done" hidden>
+      <div class="done-head">
+        <div class="check" aria-hidden="true">✓</div>
+        <h2 id="done-title">You’re signed up</h2>
+      </div>
+      <div class="card"><ul class="picked" id="done-list"></ul></div>
+      <div id="done-notes"></div>
+      <button class="btn dark full" type="button" id="again">Sign up for more shifts</button>
+    </section>
+  </main>
+
+  <div class="selbar" id="selbar" hidden>
+    <span id="selcount">1 shift selected</span>
+    <button class="btn primary" type="button" data-go="who">Continue</button>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
